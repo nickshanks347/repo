@@ -3,7 +3,6 @@
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 DIR=/etc/apt/sources.list.d
 MARK="# added by com.skeuse.sources"
-OURS="deb https://lululab.net/ ./"
 
 have() {   # have PATTERN: is this host already listed in any source file?
 	[ -f /etc/apt/sources.list ] && grep -q "$1" /etc/apt/sources.list && return 0
@@ -13,45 +12,22 @@ have() {   # have PATTERN: is this host already listed in any source file?
 	return 1
 }
 
-secure_lululab() {  # lululab.net redirects http to https now, which Cydia's reload stalls on: rewrite other lists in place
-	for f in /etc/apt/sources.list "$DIR"/*.list; do
-		[ -f "$f" ] || continue
-		[ "$f" = "$DIR/lululab.list" ] && continue
-		grep -q 'http://lululab\.net' "$f" || continue
-		sed 's|http://lululab\.net|https://lululab.net|g' "$f" > "$f.skeuse-tmp" && cat "$f.skeuse-tmp" > "$f"
-		rm -f "$f.skeuse-tmp"
-	done
-}
-
 add() {    # add PATTERN FILE LINE
 	have "$1" && return 0
 	printf '%s\n%s\n' "$MARK" "$3" > "$DIR/$2"
 }
 
-in_other() {  # lululab.net listed in any file other than our lululab.list?
-	[ -f /etc/apt/sources.list ] && grep -q lululab.net /etc/apt/sources.list && return 0
-	for f in "$DIR"/*.list; do
-		[ "$f" = "$DIR/lululab.list" ] && continue
-		[ -f "$f" ] && grep -q lululab.net "$f" && return 0
-	done
-	return 1
-}
-
-ours_lulu() { [ -f "$DIR/lululab.list" ] && grep -q '^# added by com.skeuse.sources' "$DIR/lululab.list"; }
-
 if [ "$1" = configure ]; then
 	mkdir -p "$DIR"
-	secure_lululab
-	if ours_lulu; then
-		if in_other; then rm -f "$DIR/lululab.list"; else printf '%s\n%s\n' "$MARK" "$OURS" > "$DIR/lululab.list"; fi
-	elif ! in_other; then
-		printf '%s\n%s\n' "$MARK" "$OURS" > "$DIR/lululab.list"
+	# 1.0-1 to 1.0-3 added lululab, but Cydia's reload hangs on that repo, so drop our entry again.
+	if [ -f "$DIR/lululab.list" ] && grep -q "^$MARK" "$DIR/lululab.list"; then
+		rm -f "$DIR/lululab.list"
 	fi
 	add repo.victorlobe.me victorlobe.list "deb https://repo.victorlobe.me/ ./"
 	# AppList (Web Port's dependency) and PreferenceLoader are on BigBoss.
 	add thebigboss bigboss.list "deb http://apt.thebigboss.org/repofiles/cydia/ stable main"
 	if ! apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update </dev/null >/dev/null 2>&1; then
-		echo "Skeuse Sources: apt-get update failed; tap Reload in Cydia before installing Skeuse Extras or Skeuse Web Port."
+		echo "Skeuse Sources: apt-get update failed; tap Reload in Cydia before installing Skeuse Extras."
 	fi
 fi
 exit 0

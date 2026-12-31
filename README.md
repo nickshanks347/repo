@@ -14,13 +14,15 @@ https://nickshanks347.github.io/repo/
 
 | Package | Name | What it does |
 | --- | --- | --- |
-| `com.skeuse.sources` | Skeuse Sources | Adds the lululab, Victor Lobe and (if missing) BigBoss sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
+| `com.skeuse.sources` | Skeuse Sources | Adds the Victor Lobe and (if missing) BigBoss sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
 | `com.skeuse.extras` | Skeuse Extras | Metapackage: `com.skeuse.mtwatch` + Veteris (`com.victorlobe.veteris`). |
-| `com.skeuse.webport` | Skeuse Web Port | Metapackage: AppList + Web Port (`me.lululab.wk`). Needs Skeuse Sources first. |
 | `com.skeuse.mtwatch` | Skeuse Touch After Wake | Power-cycles the multitouch controller after backboardd or SpringBoard restarts. |
 
 Install order in Cydia: **Skeuse Sources** first (its postinst refreshes the
-lists), then **Skeuse Extras** and/or **Skeuse Web Port**.
+lists), then **Skeuse Extras**.
+
+Web Port (`me.lululab.wk` from lululab.net) is not a Cydia source here: Cydia's
+reload hangs on that repo. It is installed over SSH with apt instead.
 
 ## Adding a package
 
@@ -40,12 +42,11 @@ SKEUSE=/path/to/Skeuse src/com.skeuse.mtwatch/build.sh
 python3 tools/update_repo.py
 ```
 
-`com.skeuse.sources`, `com.skeuse.extras` and `com.skeuse.webport` only
-package maintainer scripts and control data, so they need nothing but
-`dpkg-deb`:
+`com.skeuse.sources` and `com.skeuse.extras` only package maintainer scripts
+and control data, so they need nothing but `dpkg-deb`:
 
 ```sh
-for p in sources extras webport; do src/com.skeuse.$p/build.sh; done
+for p in sources extras; do src/com.skeuse.$p/build.sh; done
 python3 tools/update_repo.py
 ```
 

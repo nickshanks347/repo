@@ -32,32 +32,16 @@ SHA256: b1ae5cb28ec40fa5f8a9ef01b3c55f1c5d74a5eb94a62321689cf8b13ce29b22
 
 Package: com.skeuse.sources
 Name: Skeuse Sources
-Version: 1.0-3
+Version: 1.0-4
 Architecture: iphoneos-arm
-Description: Adds the Cydia sources that the Skeuse extras come from: lululab (Web Port), Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras and Skeuse Web Port can be installed next.
- Install Skeuse Sources before Skeuse Extras or Skeuse Web Port.
+Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras can be installed next.
+ Install Skeuse Sources before Skeuse Extras.
 Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
 Author: Nick <11299982+nickshanks347@users.noreply.github.com>
 Section: System
 Depends: firmware (>= 6.0), firmware (<< 7.0)
-Filename: ./debs/com.skeuse.sources_1.0-3_iphoneos-arm.deb
-Size: 1732
-MD5sum: ee2ee6a81810359dca365f8b7e6cbb63
-SHA1: 4083698617b7fe67d2ecea55018a574b2de8b864
-SHA256: 72f03515c6d76e99b6925b09f0e74fa6508a7a70ebf5cce453c4bef432f88fd1
-
-Package: com.skeuse.webport
-Name: Skeuse Web Port
-Version: 1.0-1
-Architecture: iphoneos-arm
-Description: A metapackage that installs AppList and Web Port (me.lululab.wk, WebKit 7624) so Safari uses Web Port's engine when it is installed.
- Needs Skeuse Sources first, and a Skeuse kernel that lets Web Port's engine load (a release newer than v1.3.1); before that Web Port is installed but Safari keeps using skeuse_webd2.
-Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
-Author: Nick <11299982+nickshanks347@users.noreply.github.com>
-Section: Tweaks
-Depends: firmware (>= 6.0), firmware (<< 7.0), applist, me.lululab.wk
-Filename: ./debs/com.skeuse.webport_1.0-1_iphoneos-arm.deb
-Size: 1114
-MD5sum: a83e805619cc60e7011a835c0a3c6ad0
-SHA1: 4a4583a449d43c00ebc4b6dbb7551e447005a629
-SHA256: a88b4a49e5245baa2e926968ea74a3d2895015c7a1a9dbef3f659d56e39b065b
+Filename: ./debs/com.skeuse.sources_1.0-4_iphoneos-arm.deb
+Size: 1506
+MD5sum: 06b12e2266e44f2ea1300a33a6ca8586
+SHA1: 60dab86805cb8807aed8940696a86851658e9ec8
+SHA256: 08208f6721afa9952fdd78f74e2323d3c18d69e9fd3ec7535990c63c00e8fadd
