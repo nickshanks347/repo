@@ -3,8 +3,9 @@
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 DIR=/etc/apt/sources.list.d
 MARK="# added by com.skeuse.sources"
+OURS="deb https://lululab.net/ ./"
 
-have() {   # is this source (or its host) already listed anywhere?
+have() {   # have PATTERN: is this host already listed in any source file?
 	[ -f /etc/apt/sources.list ] && grep -q "$1" /etc/apt/sources.list && return 0
 	for f in "$DIR"/*.list; do
 		[ -f "$f" ] && grep -q "$1" "$f" && return 0
@@ -12,14 +13,40 @@ have() {   # is this source (or its host) already listed anywhere?
 	return 1
 }
 
+secure_lululab() {  # lululab.net redirects http to https now, which Cydia's reload stalls on: rewrite other lists in place
+	for f in /etc/apt/sources.list "$DIR"/*.list; do
+		[ -f "$f" ] || continue
+		[ "$f" = "$DIR/lululab.list" ] && continue
+		grep -q 'http://lululab\.net' "$f" || continue
+		sed 's|http://lululab\.net|https://lululab.net|g' "$f" > "$f.skeuse-tmp" && cat "$f.skeuse-tmp" > "$f"
+		rm -f "$f.skeuse-tmp"
+	done
+}
+
 add() {    # add PATTERN FILE LINE
 	have "$1" && return 0
 	printf '%s\n%s\n' "$MARK" "$3" > "$DIR/$2"
 }
 
+in_other() {  # lululab.net listed in any file other than our lululab.list?
+	[ -f /etc/apt/sources.list ] && grep -q lululab.net /etc/apt/sources.list && return 0
+	for f in "$DIR"/*.list; do
+		[ "$f" = "$DIR/lululab.list" ] && continue
+		[ -f "$f" ] && grep -q lululab.net "$f" && return 0
+	done
+	return 1
+}
+
+ours_lulu() { [ -f "$DIR/lululab.list" ] && grep -q '^# added by com.skeuse.sources' "$DIR/lululab.list"; }
+
 if [ "$1" = configure ]; then
 	mkdir -p "$DIR"
-	add lululab.net lululab.list "deb http://lululab.net/ ./"
+	secure_lululab
+	if ours_lulu; then
+		if in_other; then rm -f "$DIR/lululab.list"; else printf '%s\n%s\n' "$MARK" "$OURS" > "$DIR/lululab.list"; fi
+	elif ! in_other; then
+		printf '%s\n%s\n' "$MARK" "$OURS" > "$DIR/lululab.list"
+	fi
 	add repo.victorlobe.me victorlobe.list "deb https://repo.victorlobe.me/ ./"
 	# AppList (Web Port's dependency) and PreferenceLoader are on BigBoss.
 	add thebigboss bigboss.list "deb http://apt.thebigboss.org/repofiles/cydia/ stable main"

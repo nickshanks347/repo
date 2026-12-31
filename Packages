@@ -32,7 +32,7 @@ SHA256: b1ae5cb28ec40fa5f8a9ef01b3c55f1c5d74a5eb94a62321689cf8b13ce29b22
 
 Package: com.skeuse.sources
 Name: Skeuse Sources
-Version: 1.0-2
+Version: 1.0-3
 Architecture: iphoneos-arm
 Description: Adds the Cydia sources that the Skeuse extras come from: lululab (Web Port), Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras and Skeuse Web Port can be installed next.
  Install Skeuse Sources before Skeuse Extras or Skeuse Web Port.
@@ -40,11 +40,11 @@ Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
 Author: Nick <11299982+nickshanks347@users.noreply.github.com>
 Section: System
 Depends: firmware (>= 6.0), firmware (<< 7.0)
-Filename: ./debs/com.skeuse.sources_1.0-2_iphoneos-arm.deb
-Size: 1466
-MD5sum: deed2ca9dcdf9e6271dc93a6168346c0
-SHA1: 0309b76f63dd72c5e324b6803242019c077b06e7
-SHA256: 718a1ee17e36760e594f3c84fb9813ce6d4a2a63c7565575b477db0c27ee8be8
+Filename: ./debs/com.skeuse.sources_1.0-3_iphoneos-arm.deb
+Size: 1732
+MD5sum: ee2ee6a81810359dca365f8b7e6cbb63
+SHA1: 4083698617b7fe67d2ecea55018a574b2de8b864
+SHA256: 72f03515c6d76e99b6925b09f0e74fa6508a7a70ebf5cce453c4bef432f88fd1
 
 Package: com.skeuse.webport
 Name: Skeuse Web Port
