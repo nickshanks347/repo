@@ -12,6 +12,13 @@ if [ "$1" = configure ]; then
 		echo "Skeuse Taptic Vibe: could not add $LIB to $PLIST; vibration stays stock."
 		exit 0
 	fi
-	killall mediaserverd >/dev/null 2>&1 || true
+	# launchd keeps the job's EnvironmentVariables from when the plist was loaded,
+	# so a plain killall restarts mediaserverd without the new library.
+	if launchctl unload "$PLIST" >/dev/null 2>&1; then
+		sleep 1
+		launchctl load "$PLIST" >/dev/null 2>&1 || true
+	else
+		killall mediaserverd >/dev/null 2>&1 || true
+	fi
 fi
 exit 0

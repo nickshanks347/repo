@@ -4,6 +4,11 @@ LIB=/usr/lib/libSkeuSE6sVibe.dylib
 HELPER=/usr/libexec/skeuse_vibe_plist
 if [ "$1" = remove ] && [ -x "$HELPER" ]; then
 	"$HELPER" remove "$PLIST" "$LIB" || true
-	killall mediaserverd >/dev/null 2>&1 || true
+	if launchctl unload "$PLIST" >/dev/null 2>&1; then
+		sleep 1
+		launchctl load "$PLIST" >/dev/null 2>&1 || true
+	else
+		killall mediaserverd >/dev/null 2>&1 || true
+	fi
 fi
 exit 0

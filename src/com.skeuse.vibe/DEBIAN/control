@@ -1,8 +1,8 @@
 Package: com.skeuse.vibe
 Name: Skeuse Taptic Vibe
-Version: 1.0-1
+Version: 1.0-2
 Architecture: iphoneos-arm
-Description: Plays mediaserverd vibration requests through the iPhone 6s / 6s Plus Taptic Engine (audio-actuator) instead of the stock vibrator. Adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES and restarts mediaserverd. /private/var/tmp/skeuse_no_vibe turns it off.
+Description: Plays mediaserverd vibration requests through the iPhone 6s / 6s Plus Taptic Engine (audio-actuator) instead of the stock vibrator. Adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES and reloads mediaserverd. /private/var/tmp/skeuse_no_vibe turns it off.
  For iPhone 6s and 6s Plus only; only useful on a Skeuse install.
 Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
 Author: Nick <11299982+nickshanks347@users.noreply.github.com>
