@@ -23,7 +23,7 @@ if [ "$1" = configure ]; then
 	add repo.victorlobe.me victorlobe.list "deb https://repo.victorlobe.me/ ./"
 	# AppList (Web Port's dependency) and PreferenceLoader are on BigBoss.
 	add thebigboss bigboss.list "deb http://apt.thebigboss.org/repofiles/cydia/ stable main"
-	if ! apt-get update </dev/null >/dev/null 2>&1; then
+	if ! apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update </dev/null >/dev/null 2>&1; then
 		echo "Skeuse Sources: apt-get update failed; tap Reload in Cydia before installing Skeuse Extras or Skeuse Web Port."
 	fi
 fi
