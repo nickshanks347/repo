@@ -17,3 +17,15 @@ https://nickshanks347.github.io/repo/
    `Packages`, `Packages.gz`, `Packages.bz2`, the checksum sections of
    `Release`, and the package list in `index.html`.
 3. Commit and push. GitHub Pages serves the repo from the `main` branch.
+
+## Building a package from source
+
+Packages with sources in `src/<package>/` have a `build.sh` that builds
+from a Skeuse checkout and writes the `.deb` to `debs/`:
+
+```sh
+SKEUSE=/path/to/Skeuse src/com.skeuse.mtwatch/build.sh
+python3 tools/update_repo.py
+```
+
+Needs macOS Xcode command line tools and `dpkg-deb`.

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Start the daemon without a reboot (replaces any copy the image already loaded).
+PLIST=/System/Library/LaunchDaemons/com.skeuse.mtwatch.plist
+if [ "$1" = configure ]; then
+	launchctl unload "$PLIST" >/dev/null 2>&1 || true
+	launchctl load -w "$PLIST" >/dev/null 2>&1 || true
+fi
+exit 0

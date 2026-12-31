@@ -1,0 +1,10 @@
+Package: com.skeuse.mtwatch
+Name: Skeuse Touch After Wake
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Power-cycles the multitouch controller after backboardd or SpringBoard restarts, so touch keeps working after a wake on Skeuse (iOS 6.1.4 on iPhone SE, iPhone 6s and iPhone 6s Plus).
+ Only useful on a Skeuse install.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0)
