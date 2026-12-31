@@ -1,0 +1,13 @@
+--- !tapi-tbd
+tbd-version: 4
+targets: [ armv7s-ios ]
+install-name: /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+exports:
+  - targets: [ armv7s-ios ]
+    symbols: [ ___CFConstantStringClassReference, _CFDataCreate, _CFDataGetBytePtr, _CFDataGetLength,
+               _CFDictionaryCreateMutable, _CFDictionaryGetTypeID, _CFDictionaryGetValue, _CFDictionarySetValue,
+               _CFGetTypeID, _CFPropertyListCreateData, _CFPropertyListCreateWithData, _CFRelease,
+               _CFStringCreateWithCString, _CFStringGetCString, _CFStringGetCStringPtr, _CFStringGetLength,
+               _CFStringGetTypeID, _CFStringGetMaximumSizeForEncoding,
+               _kCFTypeDictionaryKeyCallBacks, _kCFTypeDictionaryValueCallBacks ]
+...

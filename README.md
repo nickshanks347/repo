@@ -17,6 +17,8 @@ https://nickshanks347.github.io/repo/
 | `com.skeuse.sources` | Skeuse Sources | Adds the Victor Lobe and (if missing) BigBoss sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
 | `com.skeuse.extras` | Skeuse Extras | Metapackage: `com.skeuse.mtwatch` + Veteris (`com.victorlobe.veteris`). |
 | `com.skeuse.mtwatch` | Skeuse Touch After Wake | Power-cycles the multitouch controller after backboardd or SpringBoard restarts. |
+| `com.skeuse.fullscreen` | Skeuse Full-Screen Apps | Substrate tweak: iOS 6 apps use the whole 6s / 6s Plus panel (UIScreen swizzle + PR21 setFrame fix). |
+| `com.skeuse.vibe` | Skeuse Taptic Vibe | Sends mediaserverd vibration requests to the 6s / 6s Plus Taptic Engine; adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES. |
 
 Install order in Cydia: **Skeuse Sources** first (its postinst refreshes the
 lists), then **Skeuse Extras**.
@@ -35,10 +37,12 @@ reload hangs on that repo. It is installed over SSH with apt instead.
 ## Building a package from source
 
 Packages with sources in `src/<package>/` have a `build.sh` that writes the
-`.deb` to `debs/`. `com.skeuse.mtwatch` builds from a Skeuse checkout:
+`.deb` to `debs/`. `com.skeuse.mtwatch`, `com.skeuse.fullscreen` and
+`com.skeuse.vibe` build from a Skeuse checkout (the latter two need the PR21
+sources in `tools/`):
 
 ```sh
-SKEUSE=/path/to/Skeuse src/com.skeuse.mtwatch/build.sh
+for p in mtwatch fullscreen vibe; do SKEUSE=/path/to/Skeuse src/com.skeuse.$p/build.sh; done
 python3 tools/update_repo.py
 ```
 

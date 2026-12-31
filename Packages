@@ -14,6 +14,22 @@ MD5sum: 95e6623aac4f7f5412a78db00bde3f89
 SHA1: 5d9185233a8fff1e001e20147c989e6a88c1053a
 SHA256: 95e072ea67f0fbfd38ab1360b6e6c4ae9ef9d4a0a36f0c1cdfe86ee7a9cae254
 
+Package: com.skeuse.fullscreen
+Name: Skeuse Full-Screen Apps
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Lets iOS 6 apps use the whole iPhone 6s / 6s Plus panel instead of the 640x960 letterbox (UIScreen bounds/applicationFrame swizzle, plus the PR21 UILayoutContainerView size fix). Settings > Skeuse > Full-Screen Apps switches it; /private/var/tmp/skeuse_no_fullscreen turns it off.
+ For iPhone 6s and 6s Plus only; only useful on a Skeuse install.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), mobilesubstrate
+Filename: ./debs/com.skeuse.fullscreen_1.0-1_iphoneos-arm.deb
+Size: 21518
+MD5sum: ae257b59464929d4c369b12ada87a14f
+SHA1: 13980526d9f04301dc704a4afd45038756539487
+SHA256: 6511f7ab0d77f3be0a893c434275a0308934ca1d48476d4ec07ff67a426d0ab0
+
 Package: com.skeuse.mtwatch
 Name: Skeuse Touch After Wake
 Version: 1.0-1
@@ -45,3 +61,19 @@ Size: 1506
 MD5sum: 06b12e2266e44f2ea1300a33a6ca8586
 SHA1: 60dab86805cb8807aed8940696a86851658e9ec8
 SHA256: 08208f6721afa9952fdd78f74e2323d3c18d69e9fd3ec7535990c63c00e8fadd
+
+Package: com.skeuse.vibe
+Name: Skeuse Taptic Vibe
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Plays mediaserverd vibration requests through the iPhone 6s / 6s Plus Taptic Engine (audio-actuator) instead of the stock vibrator. Adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES and restarts mediaserverd. /private/var/tmp/skeuse_no_vibe turns it off.
+ For iPhone 6s and 6s Plus only; only useful on a Skeuse install.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0)
+Filename: ./debs/com.skeuse.vibe_1.0-1_iphoneos-arm.deb
+Size: 10382
+MD5sum: 0b5063b235b8d7ad5ea3a486e05abeb2
+SHA1: 216f959d5a83102e947de9fce33df95a664e6100
+SHA256: 234250724f5500dbd6ee2e9abfffbf5655e59a7c0cbbdc9e7dfd8ed019aabf1e

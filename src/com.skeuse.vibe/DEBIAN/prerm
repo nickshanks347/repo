@@ -1,0 +1,9 @@
+#!/bin/sh
+PLIST=/System/Library/LaunchDaemons/com.apple.mediaserverd.plist
+LIB=/usr/lib/libSkeuSE6sVibe.dylib
+HELPER=/usr/libexec/skeuse_vibe_plist
+if [ "$1" = remove ] && [ -x "$HELPER" ]; then
+	"$HELPER" remove "$PLIST" "$LIB" || true
+	killall mediaserverd >/dev/null 2>&1 || true
+fi
+exit 0

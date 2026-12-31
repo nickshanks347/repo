@@ -1,0 +1,8 @@
+#!/bin/sh
+# Only the 6s family has a panel iOS 6 does not know (375x667 / 360x640 pt).
+MODEL=$(sysctl -n hw.model 2>/dev/null)
+case "$MODEL" in
+	N71AP|N71mAP|N66AP) ;;
+	*) echo "Skeuse Full-Screen Apps: hw.model is ${MODEL:-unknown}, not an iPhone 6s or 6s Plus; apps may use the wrong panel size." ;;
+esac
+exit 0

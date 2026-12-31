@@ -1,0 +1,17 @@
+#!/bin/sh
+PLIST=/System/Library/LaunchDaemons/com.apple.mediaserverd.plist
+LIB=/usr/lib/libSkeuSE6sVibe.dylib
+HELPER=/usr/libexec/skeuse_vibe_plist
+if [ "$1" = configure ]; then
+	MODEL=$(sysctl -n hw.model 2>/dev/null)
+	case "$MODEL" in
+		N71AP|N71mAP|N66AP) ;;
+		*) echo "Skeuse Taptic Vibe: hw.model is ${MODEL:-unknown}; the Taptic Engine bridge is only used on an iPhone 6s or 6s Plus." ;;
+	esac
+	if ! "$HELPER" add "$PLIST" "$LIB"; then
+		echo "Skeuse Taptic Vibe: could not add $LIB to $PLIST; vibration stays stock."
+		exit 0
+	fi
+	killall mediaserverd >/dev/null 2>&1 || true
+fi
+exit 0

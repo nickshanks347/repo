@@ -1,0 +1,9 @@
+--- !tapi-tbd
+tbd-version: 4
+targets: [ armv7s-ios ]
+install-name: /usr/lib/libSystem.B.dylib
+exports:
+  - targets: [ armv7s-ios ]
+    symbols: [ _open, _read, _write, _close, _lseek, _rename, _unlink, _stat, _chmod,
+               _malloc, _free, _strlen, _strcmp, _strncmp, _strcpy, _strcat, _strchr, _strdup, _memcpy, _memset, _memmove ]
+...
