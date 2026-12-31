@@ -1,0 +1,10 @@
+Package: com.skeuse.extras
+Name: Skeuse Extras
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs Veteris (the classic iOS app store) and Skeuse Touch After Wake together.
+ Install Skeuse Sources first so that Veteris can be found.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.mtwatch, com.victorlobe.veteris

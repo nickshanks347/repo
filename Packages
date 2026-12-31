@@ -1,3 +1,19 @@
+Package: com.skeuse.extras
+Name: Skeuse Extras
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs Veteris (the classic iOS app store) and Skeuse Touch After Wake together.
+ Install Skeuse Sources first so that Veteris can be found.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.mtwatch, com.victorlobe.veteris
+Filename: ./debs/com.skeuse.extras_1.0-1_iphoneos-arm.deb
+Size: 734
+MD5sum: 95e6623aac4f7f5412a78db00bde3f89
+SHA1: 5d9185233a8fff1e001e20147c989e6a88c1053a
+SHA256: 95e072ea67f0fbfd38ab1360b6e6c4ae9ef9d4a0a36f0c1cdfe86ee7a9cae254
+
 Package: com.skeuse.mtwatch
 Name: Skeuse Touch After Wake
 Version: 1.0-1
@@ -13,3 +29,35 @@ Size: 5822
 MD5sum: a3d5d92f9a9d2a4eef6e743e08595951
 SHA1: 0ef648fa988e279cc42ef2ee2b92d836485622a7
 SHA256: b1ae5cb28ec40fa5f8a9ef01b3c55f1c5d74a5eb94a62321689cf8b13ce29b22
+
+Package: com.skeuse.sources
+Name: Skeuse Sources
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Adds the Cydia sources that the Skeuse extras come from: lululab (Web Port), Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras and Skeuse Web Port can be installed next.
+ Install Skeuse Sources before Skeuse Extras or Skeuse Web Port.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: System
+Depends: firmware (>= 6.0), firmware (<< 7.0)
+Filename: ./debs/com.skeuse.sources_1.0-1_iphoneos-arm.deb
+Size: 1440
+MD5sum: 3e3b31d371f894a933b3eb4e64f8b5f2
+SHA1: f0a384012f5babe719c203dd63b7ebc399b0f9bf
+SHA256: 74ef591030fdce22dcfd0490a18f095b9bdb6326984ad0409258ef960281ed54
+
+Package: com.skeuse.webport
+Name: Skeuse Web Port
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs AppList and Web Port (me.lululab.wk, WebKit 7624) so Safari uses Web Port's engine when it is installed.
+ Needs Skeuse Sources first, and a Skeuse kernel that lets Web Port's engine load (a release newer than v1.3.1); before that Web Port is installed but Safari keeps using skeuse_webd2.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), applist, me.lululab.wk
+Filename: ./debs/com.skeuse.webport_1.0-1_iphoneos-arm.deb
+Size: 1114
+MD5sum: a83e805619cc60e7011a835c0a3c6ad0
+SHA1: 4a4583a449d43c00ebc4b6dbb7551e447005a629
+SHA256: a88b4a49e5245baa2e926968ea74a3d2895015c7a1a9dbef3f659d56e39b065b

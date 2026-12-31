@@ -1,0 +1,10 @@
+Package: com.skeuse.webport
+Name: Skeuse Web Port
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs AppList and Web Port (me.lululab.wk, WebKit 7624) so Safari uses Web Port's engine when it is installed.
+ Needs Skeuse Sources first, and a Skeuse kernel that lets Web Port's engine load (a release newer than v1.3.1); before that Web Port is installed but Safari keeps using skeuse_webd2.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), applist, me.lululab.wk

@@ -1,0 +1,30 @@
+#!/bin/sh
+# Adds the third-party sources, then refreshes the lists so the packages they hold can be installed next.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+DIR=/etc/apt/sources.list.d
+MARK="# added by com.skeuse.sources"
+
+have() {   # is this source (or its host) already listed anywhere?
+	[ -f /etc/apt/sources.list ] && grep -q "$1" /etc/apt/sources.list && return 0
+	for f in "$DIR"/*.list; do
+		[ -f "$f" ] && grep -q "$1" "$f" && return 0
+	done
+	return 1
+}
+
+add() {    # add PATTERN FILE LINE
+	have "$1" && return 0
+	printf '%s\n%s\n' "$MARK" "$3" > "$DIR/$2"
+}
+
+if [ "$1" = configure ]; then
+	mkdir -p "$DIR"
+	add lululab.net lululab.list "deb http://lululab.net/ ./"
+	add repo.victorlobe.me victorlobe.list "deb https://repo.victorlobe.me/ ./"
+	# AppList (Web Port's dependency) and PreferenceLoader are on BigBoss.
+	add thebigboss bigboss.list "deb http://apt.thebigboss.org/repofiles/cydia/ stable main"
+	if ! apt-get update </dev/null >/dev/null 2>&1; then
+		echo "Skeuse Sources: apt-get update failed; tap Reload in Cydia before installing Skeuse Extras or Skeuse Web Port."
+	fi
+fi
+exit 0

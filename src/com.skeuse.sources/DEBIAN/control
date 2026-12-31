@@ -1,0 +1,10 @@
+Package: com.skeuse.sources
+Name: Skeuse Sources
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Adds the Cydia sources that the Skeuse extras come from: lululab (Web Port), Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras and Skeuse Web Port can be installed next.
+ Install Skeuse Sources before Skeuse Extras or Skeuse Web Port.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: System
+Depends: firmware (>= 6.0), firmware (<< 7.0)
