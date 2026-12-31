@@ -1,0 +1,24 @@
+Origin: nickshanks347 depot
+Label: nickshanks347 depot
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm
+Components: main
+Description: nickshanks347's personal Cydia repo
+MD5Sum:
+ d41d8cd98f00b204e9800998ecf8427e 0 Packages
+ 163be0a88c70ca629fd516dbaadad96a 20 Packages.gz
+ 4059d198768f9f8dc9372dc1c54bc3c3 14 Packages.bz2
+SHA1:
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 Packages
+ c8830ccf3a863e489ca37f4da572bad0e05d077b 20 Packages.gz
+ 64a543afbb5f4bf728636bdcbbe7a2ed0804adc2 14 Packages.bz2
+SHA256:
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 Packages
+ ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83 20 Packages.gz
+ d3dda84eb03b9738d118eb2be78e246106900493c0ae07819ad60815134a8058 14 Packages.bz2
+SHA512:
+ cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e 0 Packages
+ f0c1b3e90ba50075ecca5f1168ab0885ba9fbc95cf292591e6eaae7cb33159dc1531d01af5e9d6bf93f5676d67027200956664f09fc82350dc696d58aec14ba3 20 Packages.gz
+ 6de201dfed1d45412509c65deb34690dc2d09c6aafccfe491fd2f440f92842b9c755b61dc7bcdd4cc0c9f18cf46c2b3a1241e99c4c2a33fff5555e7b2f0b6348 14 Packages.bz2
