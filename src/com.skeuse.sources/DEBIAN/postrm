@@ -2,7 +2,7 @@
 # Removes the source files this package added (only the ones carrying our marker).
 DIR=/etc/apt/sources.list.d
 if [ "$1" = remove ] || [ "$1" = purge ]; then
-	for f in lululab.list victorlobe.list bigboss.list; do
+	for f in lululab.list victorlobe.list bigboss.list classicproject.list hingedhooligan.list; do
 		if [ -f "$DIR/$f" ] && grep -q "^# added by com.skeuse.sources" "$DIR/$f"; then
 			rm -f "$DIR/$f"
 		fi

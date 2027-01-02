@@ -24,8 +24,12 @@ if [ "$1" = configure ]; then
 		rm -f "$DIR/lululab.list"
 	fi
 	add repo.victorlobe.me victorlobe.list "deb https://repo.victorlobe.me/ ./"
-	# AppList (Web Port's dependency) and PreferenceLoader are on BigBoss.
+	# PreferenceLoader is on BigBoss.
 	add thebigboss bigboss.list "deb http://apt.thebigboss.org/repofiles/cydia/ stable main"
+	# WebKit6 (Modern WebKit) source.
+	add cydia.classicproject.app classicproject.list "deb https://cydia.classicproject.app/ ./"
+	# FullDock source.
+	add hingedhooligan687.github.io hingedhooligan.list "deb https://hingedhooligan687.github.io/repo/ ./"
 	if ! apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update </dev/null >/dev/null 2>&1; then
 		echo "Skeuse Sources: apt-get update failed; tap Reload in Cydia before installing Skeuse Extras."
 	fi

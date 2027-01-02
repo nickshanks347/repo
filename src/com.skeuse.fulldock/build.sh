@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds debs/com.skeuse.extras_<version>_iphoneos-arm.deb (metapackage, no files). Needs dpkg-deb.
+# Builds debs/com.skeuse.fulldock_<version>_iphoneos-arm.deb (metapackage, no files). Needs dpkg-deb.
 set -e
 cd "$(dirname "$0")"
 ROOT=$(cd ../.. && pwd)
@@ -10,6 +10,6 @@ mkdir -p "$STAGE/DEBIAN"
 install -m 0644 DEBIAN/control "$STAGE/DEBIAN/control"
 
 mkdir -p "$ROOT/debs"
-OUT="$ROOT/debs/com.skeuse.extras_${VERSION}_iphoneos-arm.deb"
+OUT="$ROOT/debs/com.skeuse.fulldock_${VERSION}_iphoneos-arm.deb"
 dpkg-deb -Zgzip --root-owner-group -b "$STAGE" "$OUT"
 echo "built $OUT"

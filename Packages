@@ -1,18 +1,34 @@
-Package: com.skeuse.extras
-Name: Skeuse Extras
+Package: com.skeuse.facetime
+Name: Skeuse FaceTime Fix
 Version: 1.0-1
 Architecture: iphoneos-arm
-Description: A metapackage that installs Veteris (the classic iOS app store) and Skeuse Touch After Wake together.
- Install Skeuse Sources first so that Veteris can be found.
+Description: Renewed device certificate support for FaceTime on Skeuse (iOS 6.1.4 on iPhone SE, iPhone 6s and iPhone 6s Plus). Settings > Skeuse no longer has a switch for this; uninstall to turn it off.
+ Only useful on a Skeuse install.
 Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
 Author: Nick <11299982+nickshanks347@users.noreply.github.com>
 Section: Tweaks
-Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.mtwatch, com.victorlobe.veteris
-Filename: ./debs/com.skeuse.extras_1.0-1_iphoneos-arm.deb
-Size: 734
-MD5sum: 95e6623aac4f7f5412a78db00bde3f89
-SHA1: 5d9185233a8fff1e001e20147c989e6a88c1053a
-SHA256: 95e072ea67f0fbfd38ab1360b6e6c4ae9ef9d4a0a36f0c1cdfe86ee7a9cae254
+Depends: firmware (>= 6.0), firmware (<< 7.0), mobilesubstrate
+Filename: ./debs/com.skeuse.facetime_1.0-1_iphoneos-arm.deb
+Size: 5418
+MD5sum: a6b91dde55c664bb9fbe7bb6cbc6b64f
+SHA1: 97c28c2a19d41a4ef2eb1fbc2b3012bbfb518c7e
+SHA256: 7941b74b74c6068fe2f89ef944a7ac5b79896b867f75128cd6ca6cdeb72af68e
+
+Package: com.skeuse.fulldock
+Name: Skeuse FullDock
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs FullDock (HingedHooligan687), stretching the iOS 6 glass dock to the edges of the screen on the 6s / 6s Plus. Skeuse's "FullDock" switch in Settings uses it automatically once installed. Respring after installing.
+ Install Skeuse Sources first so that FullDock can be found.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.sources, com.example.fulldock
+Filename: ./debs/com.skeuse.fulldock_1.0-1_iphoneos-arm.deb
+Size: 810
+MD5sum: 711150c86b0415acf0f1b4ae32a5dd6a
+SHA1: ec92e20dce32654e5bcf6c01ef43b866fb5a86e2
+SHA256: 705ed9f586f58ed53f4e477e90942c7f4a81a428d66b57d969db9832b2291cd9
 
 Package: com.skeuse.fullscreen
 Name: Skeuse Full-Screen Apps
@@ -46,6 +62,22 @@ MD5sum: a3d5d92f9a9d2a4eef6e743e08595951
 SHA1: 0ef648fa988e279cc42ef2ee2b92d836485622a7
 SHA256: b1ae5cb28ec40fa5f8a9ef01b3c55f1c5d74a5eb94a62321689cf8b13ce29b22
 
+Package: com.skeuse.music
+Name: Skeuse Music Cover Flow Fix
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Prevents Cover Flow crashes in Music.app on Skeuse (iOS 6.1.4 on iPhone SE, iPhone 6s and iPhone 6s Plus). Settings > Skeuse no longer has a switch for this; uninstall to turn it off.
+ Only useful on a Skeuse install.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), mobilesubstrate
+Filename: ./debs/com.skeuse.music_1.0-1_iphoneos-arm.deb
+Size: 2800
+MD5sum: 2d2eacbfa5edb4538eed7e7548604f07
+SHA1: f0759c9de290cf27d1d177b068ae5ffabb9952f4
+SHA256: 52a2a770d689801a48d6fefadc86992b310edde0f9f4e04626cf3f1c0639d88e
+
 Package: com.skeuse.sources
 Name: Skeuse Sources
 Version: 1.0-4
@@ -62,6 +94,22 @@ MD5sum: 06b12e2266e44f2ea1300a33a6ca8586
 SHA1: 60dab86805cb8807aed8940696a86851658e9ec8
 SHA256: 08208f6721afa9952fdd78f74e2323d3c18d69e9fd3ec7535990c63c00e8fadd
 
+Package: com.skeuse.sources
+Name: Skeuse Sources
+Version: 1.0-5
+Architecture: iphoneos-arm
+Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris), BigBoss if it is not listed yet, Classic Project (WebKit6) and HingedHooligan687 (FullDock), then refreshes the package lists so Skeuse Extras, Skeuse WebKit6 and Skeuse FullDock can be installed next.
+ Install Skeuse Sources before any of those.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: System
+Depends: firmware (>= 6.0), firmware (<< 7.0)
+Filename: ./debs/com.skeuse.sources_1.0-5_iphoneos-arm.deb
+Size: 1614
+MD5sum: 554c7c2aea9f1bd27e4453a0e643daa4
+SHA1: fe1bf0adfc54cc79789252ccb920082f3fedf4c2
+SHA256: 4a2bf35cbbb7ff54a848403dfa404b12b78e534ebd76cf3fa5be725a706fc723
+
 Package: com.skeuse.vibe
 Name: Skeuse Taptic Vibe
 Version: 1.0-2
@@ -77,3 +125,19 @@ Size: 10492
 MD5sum: 5eb6d84df3a0c90e6b3a4886f3959048
 SHA1: d460e77ae7a2ceb11d553d0e61d4ac4a63bd3be3
 SHA256: df234794e1f72730b21075d65457036b8982c2a2275b2bb36e2cb3fe2e528b68
+
+Package: com.skeuse.webkit6
+Name: Skeuse WebKit6
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs WebKit6 (aronsz26), a modern WebKit engine for Safari. Skeuse's "WebKit6" switch in Settings uses it automatically once installed.
+ Install Skeuse Sources first so that WebKit6 can be found.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.sources, com.aronsz26.webkit6
+Filename: ./debs/com.skeuse.webkit6_1.0-1_iphoneos-arm.deb
+Size: 760
+MD5sum: eed78f81aef6e8661ed619edc7e03738
+SHA1: a6e341ca84271c7c10f1baf21753029fa2780085
+SHA256: 30a45d916f9146177edc8dc9b7e1b077ed75152eec24459ed809af9e2989b8c2

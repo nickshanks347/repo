@@ -1,0 +1,10 @@
+Package: com.skeuse.facetime
+Name: Skeuse FaceTime Fix
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: Renewed device certificate support for FaceTime on Skeuse (iOS 6.1.4 on iPhone SE, iPhone 6s and iPhone 6s Plus). Settings > Skeuse no longer has a switch for this; uninstall to turn it off.
+ Only useful on a Skeuse install.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), mobilesubstrate

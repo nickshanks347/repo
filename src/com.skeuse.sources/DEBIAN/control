@@ -1,9 +1,9 @@
 Package: com.skeuse.sources
 Name: Skeuse Sources
-Version: 1.0-4
+Version: 1.0-5
 Architecture: iphoneos-arm
-Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras can be installed next.
- Install Skeuse Sources before Skeuse Extras.
+Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris), BigBoss if it is not listed yet, Classic Project (WebKit6) and HingedHooligan687 (FullDock), then refreshes the package lists so Skeuse Extras, Skeuse WebKit6 and Skeuse FullDock can be installed next.
+ Install Skeuse Sources before any of those.
 Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
 Author: Nick <11299982+nickshanks347@users.noreply.github.com>
 Section: System

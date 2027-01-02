@@ -1,0 +1,10 @@
+Package: com.skeuse.fulldock
+Name: Skeuse FullDock
+Version: 1.0-1
+Architecture: iphoneos-arm
+Description: A metapackage that installs FullDock (HingedHooligan687), stretching the iOS 6 glass dock to the edges of the screen on the 6s / 6s Plus. Skeuse's "FullDock" switch in Settings uses it automatically once installed. Respring after installing.
+ Install Skeuse Sources first so that FullDock can be found.
+Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
+Author: Nick <11299982+nickshanks347@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 6.0), firmware (<< 7.0), com.skeuse.sources, com.example.fulldock
