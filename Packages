@@ -80,22 +80,6 @@ SHA256: 52a2a770d689801a48d6fefadc86992b310edde0f9f4e04626cf3f1c0639d88e
 
 Package: com.skeuse.sources
 Name: Skeuse Sources
-Version: 1.0-4
-Architecture: iphoneos-arm
-Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris) and BigBoss if it is not listed yet, then refreshes the package lists so Skeuse Extras can be installed next.
- Install Skeuse Sources before Skeuse Extras.
-Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
-Author: Nick <11299982+nickshanks347@users.noreply.github.com>
-Section: System
-Depends: firmware (>= 6.0), firmware (<< 7.0)
-Filename: ./debs/com.skeuse.sources_1.0-4_iphoneos-arm.deb
-Size: 1506
-MD5sum: 06b12e2266e44f2ea1300a33a6ca8586
-SHA1: 60dab86805cb8807aed8940696a86851658e9ec8
-SHA256: 08208f6721afa9952fdd78f74e2323d3c18d69e9fd3ec7535990c63c00e8fadd
-
-Package: com.skeuse.sources
-Name: Skeuse Sources
 Version: 1.0-5
 Architecture: iphoneos-arm
 Description: Adds the Cydia sources that the Skeuse extras come from: Victor Lobe (Veteris), BigBoss if it is not listed yet, Classic Project (WebKit6) and HingedHooligan687 (FullDock), then refreshes the package lists so Skeuse Extras, Skeuse WebKit6 and Skeuse FullDock can be installed next.
