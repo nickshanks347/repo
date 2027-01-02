@@ -30,22 +30,6 @@ MD5sum: 711150c86b0415acf0f1b4ae32a5dd6a
 SHA1: ec92e20dce32654e5bcf6c01ef43b866fb5a86e2
 SHA256: 705ed9f586f58ed53f4e477e90942c7f4a81a428d66b57d969db9832b2291cd9
 
-Package: com.skeuse.fullscreen
-Name: Skeuse Full-Screen Apps
-Version: 1.0-1
-Architecture: iphoneos-arm
-Description: Lets iOS 6 apps use the whole iPhone 6s / 6s Plus panel instead of the 640x960 letterbox (UIScreen bounds/applicationFrame swizzle, plus the PR21 UILayoutContainerView size fix). Settings > Skeuse > Full-Screen Apps switches it; /private/var/tmp/skeuse_no_fullscreen turns it off.
- For iPhone 6s and 6s Plus only; only useful on a Skeuse install.
-Maintainer: Nick <11299982+nickshanks347@users.noreply.github.com>
-Author: Nick <11299982+nickshanks347@users.noreply.github.com>
-Section: Tweaks
-Depends: firmware (>= 6.0), firmware (<< 7.0), mobilesubstrate
-Filename: ./debs/com.skeuse.fullscreen_1.0-1_iphoneos-arm.deb
-Size: 21518
-MD5sum: ae257b59464929d4c369b12ada87a14f
-SHA1: 13980526d9f04301dc704a4afd45038756539487
-SHA256: 6511f7ab0d77f3be0a893c434275a0308934ca1d48476d4ec07ff67a426d0ab0
-
 Package: com.skeuse.mtwatch
 Name: Skeuse Touch After Wake
 Version: 1.0-1
