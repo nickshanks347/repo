@@ -19,6 +19,8 @@ add() {    # add PATTERN FILE LINE
 
 if [ "$1" = configure ]; then
 	mkdir -p "$DIR"
+	# The Skeuse repo itself (Skeuse Sources and the 6s / 6s Plus tweaks).
+	add nickshanks347.github.io depot.list "deb https://nickshanks347.github.io/repo/ ./"
 	# 1.0-1 to 1.0-3 added lululab, but Cydia's reload hangs on that repo, so drop our entry again.
 	if [ -f "$DIR/lululab.list" ] && grep -q "^$MARK" "$DIR/lululab.list"; then
 		rm -f "$DIR/lululab.list"

@@ -14,7 +14,7 @@ https://nickshanks347.github.io/repo/
 
 | Package | Name | What it does |
 | --- | --- | --- |
-| `com.skeuse.sources` | Skeuse Sources | Adds the Victor Lobe, BigBoss (if missing), Classic Project (WebKit6) and HingedHooligan687 (FullDock) sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
+| `com.skeuse.sources` | Skeuse Sources | Adds this repo (`nickshanks347.github.io/repo`), Victor Lobe, BigBoss (if missing), Classic Project (WebKit6) and HingedHooligan687 (FullDock) sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
 | `com.skeuse.mtwatch` | Skeuse Touch After Wake | Power-cycles the multitouch controller after backboardd or SpringBoard restarts. |
 | `com.skeuse.vibe` | Skeuse Taptic Vibe | Sends mediaserverd vibration requests to the 6s / 6s Plus Taptic Engine; adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES. |
 | `com.skeuse.music` | Skeuse Music Cover Flow Fix | Prevents Cover Flow crashes in Music.app. |

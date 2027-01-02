@@ -1,5 +1,6 @@
 #!/bin/sh
 # Removes the source files this package added (only the ones carrying our marker).
+# depot.list (the Skeuse repo itself) is left in place: it is the user's own repo.
 DIR=/etc/apt/sources.list.d
 if [ "$1" = remove ] || [ "$1" = purge ]; then
 	for f in lululab.list victorlobe.list bigboss.list classicproject.list hingedhooligan.list; do
