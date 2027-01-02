@@ -16,7 +16,6 @@ https://nickshanks347.github.io/repo/
 | --- | --- | --- |
 | `com.skeuse.sources` | Skeuse Sources | Adds the Victor Lobe, BigBoss (if missing), Classic Project (WebKit6) and HingedHooligan687 (FullDock) sources to `/etc/apt/sources.list.d/` and runs `apt-get update`. |
 | `com.skeuse.mtwatch` | Skeuse Touch After Wake | Power-cycles the multitouch controller after backboardd or SpringBoard restarts. |
-| `com.skeuse.fullscreen` | Skeuse Full-Screen Apps | Substrate tweak: iOS 6 apps use the whole 6s / 6s Plus panel (UIScreen swizzle + PR21 setFrame fix). |
 | `com.skeuse.vibe` | Skeuse Taptic Vibe | Sends mediaserverd vibration requests to the 6s / 6s Plus Taptic Engine; adds libSkeuSE6sVibe.dylib to mediaserverd's DYLD_INSERT_LIBRARIES. |
 | `com.skeuse.music` | Skeuse Music Cover Flow Fix | Prevents Cover Flow crashes in Music.app. |
 | `com.skeuse.facetime` | Skeuse FaceTime Fix | Renewed device certificate support for FaceTime. |
@@ -39,12 +38,12 @@ over WebKit6) -- Web Port is retired, there is no separate package for it.
 ## Building a package from source
 
 Packages with sources in `src/<package>/` have a `build.sh` that writes the
-`.deb` to `debs/`. `com.skeuse.mtwatch`, `com.skeuse.fullscreen`,
-`com.skeuse.vibe`, `com.skeuse.music` and `com.skeuse.facetime` build from a
-Skeuse checkout (the first two need the PR21 sources in `tools/`):
+`.deb` to `debs/`. `com.skeuse.mtwatch`, `com.skeuse.vibe`, `com.skeuse.music`
+and `com.skeuse.facetime` build from a Skeuse checkout (`com.skeuse.vibe` uses
+the PR21 `tools/build_6s_vibe.sh`):
 
 ```sh
-for p in mtwatch fullscreen vibe music facetime; do SKEUSE=/path/to/Skeuse src/com.skeuse.$p/build.sh; done
+for p in mtwatch vibe music facetime; do SKEUSE=/path/to/Skeuse src/com.skeuse.$p/build.sh; done
 python3 tools/update_repo.py
 ```
 
